@@ -167,6 +167,12 @@ to send a PCUpd, without first sending a PCReq. This process is
 referred to as "stateful bringup". The PCE MUST support the
 original stateless bringup for backward compatibility.
 
+Unlike stateless bringup, where the PCE responds to a PCReq with a
+PCRep, stateful bringup does not require the PCE to 'acknowledge' the PCRpt
+such as sending a PCUpd upon receiving a PCRpt. For example, if no path 
+can be computed for a delegated LSP which is already operationally down with an empty ERO, the 
+PCE may remain silent, therefore, the PCC SHOULD NOT expect a PCUpd in response to a PCRpt.
+
 An example of stateful bringup follows. In this example, the PCC
 starts by using an LSP-ID of 0. The value 0 does not hold any
 special meaning; any other 16-bit value could have been used.
